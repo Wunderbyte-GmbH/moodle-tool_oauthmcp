@@ -97,8 +97,8 @@ class provider implements
             'timecreated' => 'privacy:metadata:tool_oauthmcp_client:timecreated',
         ], 'privacy:metadata:tool_oauthmcp_client');
 
-        // The token/tool call audit events reach the standard log store.
-        $collection->add_subsystem_link('core_event', [], 'privacy:metadata:core_event');
+        // The audit events of the plugin (tokens, consent, tool calls) reach the log stores, which declare and
+        // handle what they keep themselves. Moodle has no subsystem "core_event" a link could name.
 
         return $collection;
     }

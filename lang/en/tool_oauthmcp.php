@@ -108,7 +108,6 @@ $string['oauthheading_desc'] = 'Settings of the built-in authorization server th
 $string['oauthmcp:connect'] = 'Connect to this site via MCP';
 $string['oauthmcp:manageclients'] = 'Manage OAuth/MCP client registrations';
 $string['pluginname'] = 'MCP server (OAuth 2.1)';
-$string['privacy:metadata:core_event'] = 'The plugin writes OAuth and tool-call audit events to the standard log store.';
 $string['privacy:metadata:tool_oauthmcp_authcode'] = 'Short-lived OAuth authorization codes issued to the user during the login flow.';
 $string['privacy:metadata:tool_oauthmcp_authcode:clientdbid'] = 'The client the code was issued to.';
 $string['privacy:metadata:tool_oauthmcp_authcode:timecreated'] = 'When the code was issued.';
