@@ -7,6 +7,38 @@
   `[[cachedef_...]]` on the cache configuration page. Added to both shipped language
   packs (Wunderbyte-GmbH/Wunderbyte-GmbH#2432).
 
+## 1.1.0 (2026081200)
+
+- New admin page "Automatic server setup (.htaccess)": on hosting where Moodle
+  is served at the domain root and its folder is writable (and the webserver
+  is not nginx), the plugin writes the two `/.well-known` discovery rewrites
+  and the pass-through of the `Authorization` header into a marker-delimited
+  block of the site's `.htaccess`. Site administrators only, with a preview
+  and a confirm step. The previous state is kept in the plugin configuration
+  and as a backup file, the write is atomic, and a live self-test restores the
+  previous state when anything fails. The same page takes the change back.
+- Web service tokens are accepted in the fallback header `X-Moodle-Token`, for
+  hosting that strips the `Authorization` header. OAuth access tokens are not:
+  they belong in the `Authorization` header. A present `Authorization` header
+  always wins.
+- Fix: two strings of the server setup page were missing.
+
+## 1.0.2 (2026081100)
+
+- Fix: OAuth redirects were broken by Moodle's `arg_separator.output`
+  (`&amp;`): clients received `?code=X&amp;state=Y`, failed their state check
+  and abandoned the flow. The plugin passes `&` explicitly and resets the
+  separator whenever the vendored library is loaded.
+
+## 1.0.1 (2026071001)
+
+- The MCP session id is passed to tool sources, so a source can keep state per
+  session (two clients on the same token no longer share one confirmation).
+- The functions of the plugin's own external service "MCP server
+  (tool_oauthmcp)" are the exposed tools; the separate service picker is gone.
+  The upgrade moves the functions of previously selected services into that
+  service, so nothing stops being exposed.
+
 ## 1.0.1 (2026070806)
 
 Initial public release. A Moodle admin tool that turns the site into a remote

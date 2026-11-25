@@ -8,7 +8,7 @@ connectors**. It ships its own **OAuth 2.1 authorization server**, so a
 remote client connects with the site URL alone, authenticating through the
 normal Moodle login.
 
-**Status: stable (1.0.0).** Moodle 4.5–5.x, PHP 8.2+.
+**Status: stable (1.1.1).** Moodle 4.5–5.x, PHP 8.2+.
 
 ## Features
 
@@ -92,6 +92,13 @@ SetEnvIfNoCase ^Authorization$ "(.+)" HTTP_AUTHORIZATION=$1
 
 nginx/PHP-FPM passes the header by default.
 
+Where the webserver configuration cannot be changed, clients that authenticate
+with a **web service token** can send it in the fallback header
+`X-Moodle-Token: <WSTOKEN>` instead, which no webserver strips. The token
+passes the same checks; a present `Authorization` header always wins. OAuth
+clients cannot use the fallback: their access tokens belong in the
+`Authorization` header.
+
 ### `.well-known` discovery (OAuth / claude.ai only)
 
 OAuth clients derive the authorization-server metadata URL from the issuer
@@ -105,6 +112,28 @@ Add the rewrites shipped in [`.well-known-snippets/`](.well-known-snippets/)
 The diagnostics page live-checks these. Without them, claude.ai custom
 connectors cannot discover the server; header-authenticated clients (Claude
 Code / Desktop with a bearer) are unaffected.
+
+### Automatic server setup (Apache, Moodle at the domain root)
+
+On hosting without access to the webserver configuration the plugin can make
+both changes itself: Site administration → Server → MCP server → **Automatic
+server setup (.htaccess)**. The page is for site administrators only and
+writes nothing before an explicit confirmation that previews the exact block.
+
+**What it changes:** it writes one block, delimited by the markers
+`# BEGIN tool_oauthmcp` and `# END tool_oauthmcp`, into the `.htaccess` file
+in the Moodle root directory: the two discovery rewrites and the pass-through
+of the `Authorization` header. Nothing outside the markers is touched, and the
+same page takes the change back by restoring the previous content.
+
+**When it is offered:** Moodle is served at the domain root, the webserver is
+not nginx (which ignores `.htaccess`), and the file is writable by PHP.
+
+**Safeguards:** the previous content is kept twice before writing (in the
+plugin configuration and, when a file existed, as a timestamped backup file
+next to it); the write is atomic; afterwards the site is checked over HTTP
+(front page, both discovery documents, the MCP endpoint), and any failure
+restores the previous state at once.
 
 ## Security
 
