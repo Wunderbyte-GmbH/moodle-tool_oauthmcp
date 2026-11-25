@@ -1,0 +1,16 @@
+name: Moodle Plugin CI
+
+on: [push, pull_request]
+
+# The plugin needs Moodle 4.5 or later and PHP 8.2 or later, and no other plugin.
+# The Moodle branches are listed here on purpose. When moodle_branches is set, the shared workflow
+# ignores $plugin->supported in version.php, so keep both in line when a new Moodle version comes out.
+jobs:
+  moodle:
+    uses: Wunderbyte-GmbH/catalyst-moodle-workflows/.github/workflows/ci.yml@main
+    with:
+      disable_release: true  # Releases are uploaded by hand.
+      moodle_branches: "MOODLE_405_STABLE MOODLE_500_STABLE MOODLE_501_STABLE MOODLE_502_STABLE MOODLE_503_STABLE"
+      min_php: '8.2'
+      # The vendored OAuth libraries are listed in thirdpartylibs.xml; the PHPDoc checker does not read that file.
+      phpdocchecker_ignore_paths: 'vendor-oauth2'
