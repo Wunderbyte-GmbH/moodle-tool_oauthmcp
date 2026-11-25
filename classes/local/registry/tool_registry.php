@@ -125,6 +125,7 @@ class tool_registry {
      * @param int $contextid Ambient context id.
      * @param string[] $scopes Scopes granted to the bearer.
      * @param string $idempotencykey Per-request key for replay protection.
+     * @param string $sessionid MCP session id, handed on to the tool source.
      * @return array MCP-shaped result (content / structuredContent / isError).
      */
     public function call_tool(

@@ -110,6 +110,7 @@ class extfunc_tool_source implements tool_source_interface {
      * @param int $userid Acting user id (already the session user).
      * @param int $contextid Ambient context id.
      * @param string $idempotencykey Unused: external functions have no run bookkeeping.
+     * @param string $sessionid Unused: an external function keeps no state between the calls of a session.
      * @return array MCP-shaped result.
      */
     public function call_tool(
