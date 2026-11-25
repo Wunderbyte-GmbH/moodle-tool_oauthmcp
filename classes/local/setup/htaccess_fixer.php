@@ -163,8 +163,10 @@ class htaccess_fixer {
         $software = (string)($_SERVER['SERVER_SOFTWARE'] ?? '');
         if (stripos($software, 'nginx') !== false) {
             $reasons[] = 'serversetup_reason_nginx';
-        } else if ($software !== '' && stripos($software, 'apache') === false
-                && stripos($software, 'litespeed') === false) {
+        } else if (
+            $software !== '' && stripos($software, 'apache') === false
+            && stripos($software, 'litespeed') === false
+        ) {
             $warnings[] = 'serversetup_warning_unknownserver';
         }
 

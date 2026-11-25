@@ -110,20 +110,27 @@ if ($report !== null) {
     }
     if (!empty($report['checks'])) {
         echo html_writer::tag('p', get_string('serversetup_checksheading', 'tool_oauthmcp'), ['class' => 'mb-1 mt-3']);
-        echo html_writer::tag('ul', implode('', array_map('tool_oauthmcp_serversetup_check_row', $report['checks'])),
-            ['class' => 'list-unstyled']);
+        echo html_writer::tag(
+            'ul',
+            implode('', array_map('tool_oauthmcp_serversetup_check_row', $report['checks'])),
+            ['class' => 'list-unstyled']
+        );
     }
     if (!empty($report['backupfile'])) {
-        echo html_writer::tag('p',
+        echo html_writer::tag(
+            'p',
             get_string('serversetup_backupfile', 'tool_oauthmcp', s($report['backupfile'])),
-            ['class' => 'small text-muted']);
+            ['class' => 'small text-muted']
+        );
     }
     echo html_writer::empty_tag('hr');
 }
 
 echo html_writer::tag('p', get_string('serversetup_intro', 'tool_oauthmcp'));
-echo html_writer::tag('p',
-    get_string('serversetup_file', 'tool_oauthmcp') . ' ' . html_writer::tag('code', s($status['path'])));
+echo html_writer::tag(
+    'p',
+    get_string('serversetup_file', 'tool_oauthmcp') . ' ' . html_writer::tag('code', s($status['path']))
+);
 
 // What will happen, before any button is pressed.
 echo html_writer::start_tag('div', ['class' => 'card mb-3']);
@@ -136,28 +143,43 @@ echo html_writer::tag('ol', implode('', [
     html_writer::tag('li', get_string('serversetup_step_rollback', 'tool_oauthmcp')),
 ]));
 echo html_writer::tag('p', get_string('serversetup_blockpreview', 'tool_oauthmcp'), ['class' => 'mb-1']);
-echo html_writer::tag('pre', s(htaccess_fixer::build_block()),
-    ['class' => 'small p-2 bg-light border rounded mb-0']);
+echo html_writer::tag(
+    'pre',
+    s(htaccess_fixer::build_block()),
+    ['class' => 'small p-2 bg-light border rounded mb-0']
+);
 echo html_writer::end_tag('div');
 echo html_writer::end_tag('div');
 
 // The blunt warning: what this file controls and how to recover WITHOUT Moodle.
-echo $OUTPUT->notification(get_string('serversetup_warning', 'tool_oauthmcp'),
-    \core\output\notification::NOTIFY_WARNING, false);
+echo $OUTPUT->notification(
+    get_string('serversetup_warning', 'tool_oauthmcp'),
+    \core\output\notification::NOTIFY_WARNING,
+    false
+);
 
 foreach ($status['warnings'] as $warning) {
-    echo $OUTPUT->notification(get_string($warning, 'tool_oauthmcp'),
-        \core\output\notification::NOTIFY_WARNING, false);
+    echo $OUTPUT->notification(
+        get_string($warning, 'tool_oauthmcp'),
+        \core\output\notification::NOTIFY_WARNING,
+        false
+    );
 }
 
 if ($status['applied']) {
-    echo $OUTPUT->notification(get_string('serversetup_applied_status', 'tool_oauthmcp'),
-        \core\output\notification::NOTIFY_INFO, false);
+    echo $OUTPUT->notification(
+        get_string('serversetup_applied_status', 'tool_oauthmcp'),
+        \core\output\notification::NOTIFY_INFO,
+        false
+    );
 }
 
 if (!$status['supported']) {
-    echo html_writer::tag('p', get_string('serversetup_notsupported', 'tool_oauthmcp'),
-        ['class' => 'font-weight-bold mb-1']);
+    echo html_writer::tag(
+        'p',
+        get_string('serversetup_notsupported', 'tool_oauthmcp'),
+        ['class' => 'font-weight-bold mb-1']
+    );
     echo html_writer::tag('ul', implode('', array_map(
         fn(string $reason): string => html_writer::tag('li', get_string($reason, 'tool_oauthmcp')),
         $status['reasons']
