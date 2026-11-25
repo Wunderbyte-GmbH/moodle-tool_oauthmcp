@@ -142,15 +142,14 @@ class provider implements
         if (!$userlist->get_context() instanceof context_system) {
             return;
         }
-        foreach (
-            [
+        $tables = [
             'tool_oauthmcp_consent',
             'tool_oauthmcp_token',
             'tool_oauthmcp_refresh',
             'tool_oauthmcp_authcode',
             'tool_oauthmcp_session',
-            ] as $table
-        ) {
+        ];
+        foreach ($tables as $table) {
             $userlist->add_from_sql('userid', "SELECT userid FROM {{$table}}", []);
         }
         $userlist->add_from_sql(
@@ -235,15 +234,14 @@ class provider implements
         if (!$context instanceof context_system) {
             return;
         }
-        foreach (
-            [
+        $tables = [
             'tool_oauthmcp_consent',
             'tool_oauthmcp_token',
             'tool_oauthmcp_refresh',
             'tool_oauthmcp_authcode',
             'tool_oauthmcp_session',
-            ] as $table
-        ) {
+        ];
+        foreach ($tables as $table) {
             $DB->delete_records($table);
         }
         $DB->set_field('tool_oauthmcp_client', 'createdby', null, []);
@@ -291,15 +289,14 @@ class provider implements
             return;
         }
         [$insql, $params] = $db->get_in_or_equal($userids, SQL_PARAMS_NAMED);
-        foreach (
-            [
+        $tables = [
             'tool_oauthmcp_consent',
             'tool_oauthmcp_token',
             'tool_oauthmcp_refresh',
             'tool_oauthmcp_authcode',
             'tool_oauthmcp_session',
-            ] as $table
-        ) {
+        ];
+        foreach ($tables as $table) {
             $db->delete_records_select($table, "userid {$insql}", $params);
         }
         $db->set_field_select('tool_oauthmcp_client', 'createdby', null, "createdby {$insql}", $params);

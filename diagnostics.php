@@ -75,12 +75,11 @@ $rows[] = [
 // Webroot well-known aliases (RFC 8414 path from the issuer).
 $host = preg_replace('#^(https?://[^/]+).*$#', '$1', $CFG->wwwroot);
 $issuerpath = rtrim((string)parse_url($CFG->wwwroot, PHP_URL_PATH), '/');
-foreach (
-    [
+$wellknown = [
     'diag_wellknown_as' => $host . '/.well-known/oauth-authorization-server' . $issuerpath,
     'diag_wellknown_prm' => $host . '/.well-known/oauth-protected-resource' . $issuerpath,
-    ] as $label => $url
-) {
+];
+foreach ($wellknown as $label => $url) {
     $result = tool_oauthmcp_diag_fetch($url);
     $decoded = json_decode($result['body'], true);
     $ok = $result['code'] === 200 && is_array($decoded)

@@ -59,7 +59,7 @@ if ($hassiteconfig) {
         // the plugin's dedicated "MCP server" service under External services. No separate picker -
         // this points the admin straight at that service's function list. (Plugin-native tools
         // contributed through the collect_tool_providers hook are exposed automatically and are not
-        // managed here.)
+        // managed here).
         $mcpserviceid = \tool_oauthmcp\local\external_service_manager::ensure_service();
         $settings->add(new admin_setting_description(
             'tool_oauthmcp/exposedservices_info',
