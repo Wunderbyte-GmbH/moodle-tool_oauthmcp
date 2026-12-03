@@ -1,5 +1,15 @@
 # Changes
 
+## 1.1.2 (2026120300)
+
+- Bugfix: the privacy metadata no longer names a subsystem `core_event`, which Moodle
+  does not have. The compliance test of the Privacy API failed on it; the plugin's own
+  tables were and are declared in full (Wunderbyte-GmbH/Wunderbyte-GmbH#2823).
+- `version.php` names the supported Moodle versions (4.5 to 5.3). A CI workflow runs the
+  plugin checks and the tests on these versions with PostgreSQL, MariaDB and MySQL.
+- The package carries the GPL v3 licence file. Coding style and docblocks follow the
+  rules the CI checks; no change in behaviour.
+
 ## 1.1.1 (2026091800)
 
 - Bugfix: the four cache definitions in `db/caches.php` (`sessions`, `toollist`,

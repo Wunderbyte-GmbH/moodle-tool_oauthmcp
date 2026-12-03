@@ -8,7 +8,7 @@ connectors**. It ships its own **OAuth 2.1 authorization server**, so a
 remote client connects with the site URL alone, authenticating through the
 normal Moodle login.
 
-**Status: stable (1.1.1).** Moodle 4.5–5.x, PHP 8.2+.
+**Status: stable (1.1.2).** Moodle 4.5 to 5.3, PHP 8.2+.
 
 ## Features
 
