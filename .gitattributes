@@ -1,0 +1,4 @@
+# Files that stay in the repository and out of the release package (git archive).
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore

@@ -152,4 +152,6 @@ grant and crypto handling use the vendored
 
 ## License
 
-GPL-3.0. Copyright 2026 Wunderbyte GmbH <info@wunderbyte.at>.
+GNU GPL v3 or later, see `LICENSE`. The bundled libraries in `vendor-oauth2/` keep their own
+licences (MIT and BSD-3-Clause), listed in `thirdpartylibs.xml`.
+Copyright 2026 Wunderbyte GmbH <info@wunderbyte.at>.
