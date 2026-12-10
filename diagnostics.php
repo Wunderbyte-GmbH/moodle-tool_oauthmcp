@@ -32,20 +32,31 @@ require_once($CFG->libdir . '/filelib.php');
 admin_externalpage_setup('tool_oauthmcp_diagnostics');
 
 /**
- * Fetch a URL server-side (tolerating self-signed dev certificates).
+ * Fetch a URL of this site server-side (tolerating self-signed dev certificates).
+ *
+ * The request ignores Moodle's cURL blocklist, as the self-test of the server setup page does. That is
+ * safe here: every URL is derived from wwwroot, never from input. Without it the check fails with HTTP 0
+ * on a site whose own address is on that list, which by default holds the private and local ranges.
  *
  * @param string $url The URL.
+ * @param string|null $postbody JSON body of a POST request, null for a GET request.
  * @return array ['code' => int, 'body' => string, 'headers' => string]
  */
-function tool_oauthmcp_diag_fetch(string $url): array {
-    $curl = new curl();
-    $body = (string)$curl->get($url, [], [
+function tool_oauthmcp_diag_fetch(string $url, ?string $postbody = null): array {
+    $curl = new curl(['ignoresecurity' => true]);
+    $options = [
         'CURLOPT_SSL_VERIFYPEER' => 0,
         'CURLOPT_SSL_VERIFYHOST' => 0,
         'CURLOPT_TIMEOUT' => 10,
         'CURLOPT_FOLLOWLOCATION' => 0,
         'CURLOPT_HEADER' => 1,
-    ]);
+    ];
+    if ($postbody === null) {
+        $body = (string)$curl->get($url, [], $options);
+    } else {
+        $curl->setHeader(['Content-Type: application/json']);
+        $body = (string)$curl->post($url, $postbody, $options);
+    }
     $info = $curl->get_info();
     $headersize = (int)($info['header_size'] ?? 0);
     return [
@@ -63,8 +74,13 @@ $rows[] = ['label' => get_string('diag_enabled', 'tool_oauthmcp'), 'ok' => $enab
 $https = is_https();
 $rows[] = ['label' => get_string('diag_https', 'tool_oauthmcp'), 'ok' => $https, 'detail' => $CFG->wwwroot];
 
-// The MCP endpoint must challenge with resource metadata.
-$server = tool_oauthmcp_diag_fetch(urls::resource());
+// The MCP endpoint must challenge with resource metadata. It answers a GET with 405 before it looks at
+// the credentials, so the check asks with a POST without a token, as the self-test of the server setup
+// page does.
+$server = tool_oauthmcp_diag_fetch(
+    urls::resource(),
+    '{"jsonrpc":"2.0","id":0,"method":"initialize","params":{}}'
+);
 $challenge = preg_match('/WWW-Authenticate:.*resource_metadata=/i', $server['headers']) === 1;
 $rows[] = [
     'label' => get_string('diag_server401', 'tool_oauthmcp'),

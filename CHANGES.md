@@ -7,8 +7,13 @@
   tables were and are declared in full (Wunderbyte-GmbH/Wunderbyte-GmbH#2823).
 - `version.php` names the supported Moodle versions (4.5 to 5.3). A CI workflow runs the
   plugin checks and the tests on these versions with PostgreSQL, MariaDB and MySQL.
+- Bugfix: the connectivity check reported failures on healthy sites. It asked the MCP
+  endpoint with a GET, which the endpoint answers with 405 before it challenges, and on
+  a site with a private or local address Moodle's cURL blocklist refused its requests
+  (HTTP 0). It now asks with a POST without a token and reaches the site's own address,
+  as the self-test of the server setup page does (Wunderbyte-GmbH/Wunderbyte-GmbH#2823).
 - The package carries the GPL v3 licence file. Coding style and docblocks follow the
-  rules the CI checks; no change in behaviour.
+  rules the CI checks; no other change in behaviour.
 
 ## 1.1.1 (2026091800)
 
