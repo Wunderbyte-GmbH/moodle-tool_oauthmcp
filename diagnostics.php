@@ -135,5 +135,13 @@ foreach ($rows as $row) {
     ];
 }
 echo html_writer::table($table);
-echo $OUTPUT->notification(get_string('diag_wellknown_hint', 'tool_oauthmcp'), 'info');
+
+// The note on the rewrite rules helps only while one of the two webroot aliases does not answer.
+// Only the alias rows carry the key 'warn'.
+$aliasmissing = !empty(array_filter($rows, static function (array $row): bool {
+    return !empty($row['warn']);
+}));
+if ($aliasmissing) {
+    echo $OUTPUT->notification(get_string('diag_wellknown_hint', 'tool_oauthmcp'), 'info');
+}
 echo $OUTPUT->footer();

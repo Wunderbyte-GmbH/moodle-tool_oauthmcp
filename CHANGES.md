@@ -12,6 +12,8 @@
   a site with a private or local address Moodle's cURL blocklist refused its requests
   (HTTP 0). It now asks with a POST without a token and reaches the site's own address,
   as the self-test of the server setup page does (Wunderbyte-GmbH/Wunderbyte-GmbH#2823).
+- The connectivity check shows its note on the rewrite rules only while one of the two
+  webroot aliases does not answer, no longer below a list of passed checks.
 - The package carries the GPL v3 licence file. Coding style and docblocks follow the
   rules the CI checks; no other change in behaviour.
 
